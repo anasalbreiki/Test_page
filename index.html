@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <title>Trivia!</title>
+        <script>
+            function checkAnswer(button, isCorrect) {
+                 // just one click
+                 if (button.disabled) return;
+
+                 // after chosing all button disable
+                 let buttons = button.parentNode.querySelectorAll("button");
+                  buttons.forEach(btn => btn.disabled = true);
+
+                 // make button onclick with color
+                 if (isCorrect) {
+                     button.style.backgroundColor = '#28a745'; // green
+                     document.getElementById('feedback').textContent = 'Correct!';
+                     document.getElementById('feedback').style.color = '#28a745';
+                   } else {
+                      button.style.backgroundColor = '#dc3545'; // red
+                      document.getElementById('feedback').textContent = 'Incorrect';
+                      document.getElementById('feedback').style.color = '#dc3545';
+                   }
+
+
+            }
+
+            function checkFreeResponse() {
+                    // take the answer and chang it to lowercase
+                    const input = document.getElementById('nameof');
+                    const answer = input.value.trim().toLowerCase();
+
+                    const feedback = document.getElementById('feedback2');
+
+                    //   the correct answer
+                    const correctAnswer = "sultan qaboos";
+
+                    if (answer === correctAnswer) {
+                        input.style.backgroundColor = '#28a745';
+                        feedback.textContent = 'Correct!';
+                        feedback.style.color = '#28a745';
+                    } else {
+                        input.style.backgroundColor = '#dc3545';
+                        feedback.textContent = 'Incorrect';
+                        feedback.style.color = '#dc3545';
+                    }
+            }
+
+
+        </script>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Test!</h1>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <h2>Part 1: Multiple Choice </h2>
+                <hr>
+                <h3>What is the capital of Oman?</h3>
+                <button onclick="checkAnswer(this, true)">Muscat</button>
+                <button onclick="checkAnswer(this, false)">Salalah</button>
+                <button onclick="checkAnswer(this, false)">Saham</button>
+
+                <p id="feedback"></p>
+            </div>
+
+            <div class="section">
+                <h2>Part 2: Free Response</h2>
+                <hr>
+                <h3>What is the name of the first president of Oman?</h3>
+                <input type="text" id="nameof" placeholder="Write your answer here">
+                <button onclick="checkFreeResponse()">Submit</button>
+
+                <p id="feedback2"></p>
+
+            </div>
+        </div>
+    </body>
+</html>
